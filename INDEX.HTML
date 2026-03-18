@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Beryl Akinyi | Vice Chairperson – MUTPECC 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --red: #CC1F1F;
+    --blue: #0A3A7A;
+    --gold: #D4A017;
+    --light-blue: #1565C0;
+    --cream: #FAFAF7;
+    --dark: #0D1B2A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    background: var(--blue);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .hero-bg-lines {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.03) 40px,
+        rgba(255,255,255,0.03) 41px
+      );
+    pointer-events: none;
+  }
+
+  .hero-red-block {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 10px;
+    background: var(--red);
+  }
+
+  .hero-gold-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(212,160,23,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .diagonal-cut {
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 100%; height: 80px;
+    background: var(--cream);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  .candidate-img {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+    animation: floatUp 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  @keyframes floatUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text-block {
+    animation: slideIn 0.9s 0.2s ease-out forwards;
+    opacity: 0; transform: translateX(-20px);
+  }
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .vote-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    padding: 6px 18px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: white;
+    line-height: 1.08;
+    font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  }
+  .hero-headline em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    margin-top: 1.2rem;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 42px;
+    margin-top: 2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .cta-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  /* ===== SCROLLING TICKER ===== */
+  .ticker-wrap {
+    background: var(--red);
+    overflow: hidden;
+    padding: 12px 0;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 0;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-inner span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    color: white;
+    text-transform: uppercase;
+    padding: 0 2rem;
+  }
+  .ticker-inner span.dot {
+    color: var(--gold);
+    padding: 0;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ===== SECTION LABELS ===== */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px; height: 2px;
+    background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.15;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--dark);
+  }
+  .section-title em {
+    color: var(--blue);
+    font-style: italic;
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+    padding: 100px 0 80px;
+    background: var(--cream);
+  }
+  .about-quote-block {
+    border-left: 4px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+  .about-quote-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--blue);
+    line-height: 1.6;
+  }
+  .about-card {
+    background: var(--blue);
+    color: white;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::after {
+    content: '"';
+    position: absolute;
+    bottom: -20px; right: 20px;
+    font-size: 10rem;
+    font-family: 'Playfair Display', serif;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ===== VISION ===== */
+  #vision {
+    padding: 80px 0;
+    background: white;
+    position: relative;
+  }
+  #vision::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px; height: 100%;
+    background: linear-gradient(to bottom, var(--red), var(--gold), var(--blue));
+  }
+
+  .vision-card {
+    border: 1px solid rgba(10,58,122,0.1);
+    padding: 2rem;
+    background: white;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .vision-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 0;
+    background: var(--red);
+    transition: height 0.3s;
+  }
+  .vision-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(10,58,122,0.12);
+  }
+  .vision-card:hover::before { height: 100%; }
+
+  .vision-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(10,58,122,0.07);
+    line-height: 1;
+    position: absolute;
+    top: 10px; right: 20px;
+  }
+  .vision-icon {
+    width: 48px; height: 48px;
+    background: var(--blue);
+    border-radius: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--gold);
+    font-size: 1.4rem;
+  }
+  .vision-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== COUNTDOWN ===== */
+  #countdown {
+    background: var(--blue);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  #countdown::after {
+    content: 'VOTE';
+    position: absolute;
+    right: -40px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 14rem;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .countdown-box {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    position: relative;
+  }
+  .countdown-box::after {
+    content: ':';
+    position: absolute;
+    right: -12px; top: 50%;
+    transform: translateY(-60%);
+    color: var(--gold);
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .countdown-box:last-child::after { display: none; }
+
+  .countdown-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: white;
+    line-height: 1;
+    display: block;
+  }
+  .countdown-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .event-detail-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,160,23,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    padding: 8px 20px;
+    text-transform: uppercase;
+    margin: 6px;
+  }
+
+  /* ===== CONSTITUTIONAL NOTE ===== */
+  #constitution {
+    background: var(--cream);
+    padding: 60px 0;
+  }
+  .constitution-card {
+    background: white;
+    border: 1px solid rgba(10,58,122,0.1);
+    border-top: 4px solid var(--red);
+    padding: 2.5rem;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .constitution-card p.quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.75;
+    font-size: 1.1rem;
+  }
+  .constitution-card .source {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-top: 1.2rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    color: white;
+    padding: 50px 0 30px;
+    position: relative;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--blue) 100%);
+  }
+
+  .hashtag-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    padding: 6px 16px;
+    margin: 4px;
+    transition: all 0.2s;
+  }
+  .hashtag-pill:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+
+  .nav-top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 14px 0;
+    background: rgba(10,58,122,0.95);
+    backdrop-filter: blur(10px);
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-top.visible { transform: translateY(0); }
+
+  .logo-nav {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: white;
+    text-transform: uppercase;
+  }
+  .logo-nav span { color: var(--gold); }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    margin: 0 14px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .pulse-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s, transform 0.65s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- FIXED NAV -->
+<nav class="nav-top" id="mainNav">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="logo-nav">Beryl <span>Akinyi</span> · MUTPECC 2026</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#vision">Vision</a>
+      <a href="#countdown">Election</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#countdown" class="cta-btn" style="margin-top:0;font-size:0.82rem;padding:9px 24px;">Vote Now</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-red-block"></div>
+  <div class="hero-gold-accent"></div>
+
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;align-items:flex-end;gap:2rem;padding-top:80px;padding-bottom:80px;position:relative;z-index:2;width:100%;">
+
+    <!-- LEFT TEXT -->
+    <div class="hero-text-block" style="padding-bottom:40px;">
+      <div class="vote-badge">✦ Election 2026 · MUTPECC</div>
+
+      <h1 class="hero-headline">
+        Together<br/>We <em>Transform:</em><br/>Leadership<br/>with Compassion
+      </h1>
+
+      <p class="tagline">Beryl Akinyi · Candidate for Vice Chairperson</p>
+
+      <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+        <a href="#countdown" class="cta-btn">✦ Vote Beryl</a>
+        <a href="#vision" style="color:rgba(255,255,255,0.6);font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:6px;">
+          See Manifesto ↓
+        </a>
+      </div>
+
+      <!-- Club badge -->
+      <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);padding:10px 18px;margin-top:2.5rem;">
+        <div style="width:10px;height:10px;background:var(--gold);border-radius:50%;"></div>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.82rem;letter-spacing:0.18em;color:rgba(255,255,255,0.7);text-transform:uppercase;">MUTPECC · Murang'a University of Technology</span>
+      </div>
+    </div>
+
+    <!-- RIGHT CANDIDATE IMAGE -->
+    <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;">
+      <!-- MUTPECC logo badge -->
+      <div style="background:var(--red);color:white;padding:8px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:-1px;align-self:flex-start;">
+        Vice Chairperson Candidate
+      </div>
+      <img
+        src="BB-removebg-preview.png"
+        alt="Beryl Akinyi – Candidate for Vice Chairperson MUTPECC"
+        class="candidate-img"
+        style="max-height:520px;width:auto;object-fit:contain;object-position:bottom;"
+      />
+    </div>
+  </div>
+
+  <div class="diagonal-cut"></div>
+
+  <!-- Floating gold stat -->
+  <div style="position:absolute;bottom:100px;left:50%;transform:translateX(-50%);z-index:3;text-align:center;">
+    <div style="display:flex;gap:3rem;flex-wrap:wrap;justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.2rem;color:var(--gold);">March 19</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.2em;color:rgba(255,255,255,0.5);text-transform:uppercase;">Election Day</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.2rem;color:var(--gold);">5:00 PM</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.2em;color:rgba(255,255,255,0.5);text-transform:uppercase;">Voting Time</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.2rem;color:var(--gold);">Room 7</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.2em;color:rgba(255,255,255,0.5);text-transform:uppercase;">Venue</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span>Vote Beryl Akinyi</span><span class="dot">✦</span>
+    <span>MUTPECC Vice Chairperson</span><span class="dot">✦</span>
+    <span>Together We Transform</span><span class="dot">✦</span>
+    <span>March 19 · 5PM · Room 7</span><span class="dot">✦</span>
+    <span>Leadership with Compassion</span><span class="dot">✦</span>
+    <span>Election 2026</span><span class="dot">✦</span>
+    <span>Vote Beryl Akinyi</span><span class="dot">✦</span>
+    <span>MUTPECC Vice Chairperson</span><span class="dot">✦</span>
+    <span>Together We Transform</span><span class="dot">✦</span>
+    <span>March 19 · 5PM · Room 7</span><span class="dot">✦</span>
+    <span>Leadership with Compassion</span><span class="dot">✦</span>
+    <span>Election 2026</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="grid-2" style="align-items:start;">
+      <!-- Left -->
+      <div class="reveal">
+        <div class="section-label">About the Candidate</div>
+        <h2 class="section-title">A Leader Who Lifts <em>Everyone</em> Around Her</h2>
+
+        <div class="about-quote-block" style="margin-top:2rem;">
+          <blockquote>"Continuous improvement for collective success — making everyone better than they were yesterday."</blockquote>
+        </div>
+
+        <p style="color:#444;line-height:1.85;margin-top:1.5rem;font-size:1.0rem;">
+          Beryl Akinyi is not just a candidate — she is a counselor, a builder, and a believer in the transformative power of community. Her journey through MUTPECC has been defined by one simple but radical idea: <strong>no one gets left behind.</strong>
+        </p>
+        <p style="color:#444;line-height:1.85;margin-top:1rem;font-size:1.0rem;">
+          As a peer educator, she has walked alongside fellow students through their toughest seasons — offering guidance, structure, and empathy. Now, she brings that same heart to the Vice Chairperson role, ready to lead with both conviction and compassion.
+        </p>
+
+        <div style="display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2rem;color:var(--blue);">100%</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;">Commitment</div>
+          </div>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2rem;color:var(--red);">3</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;">Core Pillars</div>
+          </div>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2rem;color:var(--gold);">1</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;">Goal: Transformation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right card -->
+      <div class="about-card reveal" style="animation-delay:0.15s;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;">Her Philosophy</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:white;font-weight:700;line-height:1.3;margin-bottom:1.5rem;">What Drives Beryl Forward</h3>
+
+        <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1.2rem;margin-top:0.5rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.2rem;">
+            <div style="min-width:32px;height:32px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.9rem;">🧭</div>
+            <div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:white;font-size:1rem;letter-spacing:0.05em;">People-Centered Leadership</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:2px;line-height:1.6;">Every policy, every decision starts with: how does this serve the student?</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.2rem;">
+            <div style="min-width:32px;height:32px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:0.9rem;">💡</div>
+            <div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:white;font-size:1rem;letter-spacing:0.05em;">Action Over Promise</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:2px;line-height:1.6;">She doesn't just plan — she executes with accountability and transparency.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="min-width:32px;height:32px;background:rgba(212,160,23,0.25);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.9rem;">🤝</div>
+            <div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:white;font-size:1rem;letter-spacing:0.05em;">Empathy as Strategy</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:2px;line-height:1.6;">In a counseling club, emotional intelligence is not soft — it is the greatest strength.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISION / MANIFESTO ===== -->
+<section id="vision">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4rem;" class="reveal">
+      <div class="section-label" style="justify-content:center;">The Manifesto</div>
+      <h2 class="section-title">Three <em>Pillars</em> of Transformation</h2>
+      <p style="max-width:560px;margin:1rem auto 0;color:#555;line-height:1.8;">
+        Concrete commitments. Real change. A MUTPECC that truly serves every student.
+      </p>
+    </div>
+
+    <div class="grid-3">
+
+      <div class="vision-card reveal">
+        <div class="vision-num">01</div>
+        <div class="vision-icon">🧠</div>
+        <div class="vision-title">Enhanced Counseling Access</div>
+        <p style="color:#555;font-size:0.95rem;line-height:1.75;">
+          Streamlining and improving how students access mental health and peer counseling support. Shorter wait times, better awareness, and confidential, judgment-free spaces for every student who needs help.
+        </p>
+        <div style="margin-top:1.2rem;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;">Mental Health · Student Welfare</div>
+      </div>
+
+      <div class="vision-card reveal" style="transition-delay:0.1s;">
+        <div class="vision-num">02</div>
+        <div class="vision-icon">📈</div>
+        <div class="vision-title">Skill Growth & Development</div>
+        <p style="color:#555;font-size:0.95rem;line-height:1.75;">
+          Organizing targeted workshops and training programs so every peer educator gains real, professional leadership skills — not just in theory, but through hands-on, practical experience they can apply beyond campus.
+        </p>
+        <div style="margin-top:1.2rem;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;">Workshops · Leadership · Growth</div>
+      </div>
+
+      <div class="vision-card reveal" style="transition-delay:0.2s;">
+        <div class="vision-num">03</div>
+        <div class="vision-icon">🌍</div>
+        <div class="vision-title">Community Excellence</div>
+        <p style="color:#555;font-size:0.95rem;line-height:1.75;">
+          Strengthening the bond between MUTPECC and the wider student body through outreach, visibility campaigns, and collaborative initiatives that make every student feel seen, included, and supported.
+        </p>
+        <div style="margin-top:1.2rem;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:700;color:var(--red);letter-spacing:0.12em;text-transform:uppercase;">Outreach · Inclusion · Unity</div>
+      </div>
+
+    </div>
+
+    <!-- Promise banner -->
+    <div style="background:var(--blue);padding:2.5rem;margin-top:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;" class="reveal">
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">The Core Promise</div>
+        <p style="font-family:'Playfair Display',serif;font-size:1.5rem;color:white;font-style:italic;max-width:480px;line-height:1.4;">"I will make MUTPECC a place where no student feels alone, unheard, or unsupported."</p>
+      </div>
+      <a href="#countdown" class="cta-btn">Vote Beryl ✦</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<section id="countdown">
+  <div class="container" style="position:relative;z-index:2;">
+    <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+      <div class="section-label" style="justify-content:center;color:var(--gold);">
+        <span style="display:block;width:28px;height:2px;background:var(--gold);"></span>
+        Election Day
+      </div>
+      <h2 style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,5vw,3.8rem);color:white;line-height:1.1;">
+        The Day of <em style="color:var(--gold);font-style:italic;">Decision</em> Is Here
+      </h2>
+      <p style="color:rgba(255,255,255,0.65);margin-top:1rem;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:0.05em;">
+        Your vote shapes the next chapter of MUTPECC. Make it count.
+      </p>
+    </div>
+
+    <!-- Countdown Timer -->
+    <div class="grid-4" style="max-width:680px;margin:0 auto 3rem;" id="countdownGrid">
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-days">00</span>
+        <div class="countdown-label">Days</div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-hours">00</span>
+        <div class="countdown-label">Hours</div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-mins">00</span>
+        <div class="countdown-label">Minutes</div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-secs">00</span>
+        <div class="countdown-label">Seconds</div>
+      </div>
+    </div>
+
+    <!-- Event details -->
+    <div style="text-align:center;" class="reveal">
+      <div>
+        <span class="event-detail-pill">📅 Thursday, March 19, 2026</span>
+        <span class="event-detail-pill">⏰ 5:00 PM EAT</span>
+        <span class="event-detail-pill">📍 Room 7, MUT Campus</span>
+      </div>
+      <p style="color:rgba(255,255,255,0.5);font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;margin-top:1.5rem;">
+        <span class="pulse-dot"></span>MUTPECC Vice Chairperson Election · Election 2026
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONSTITUTIONAL NOTE ===== -->
+<section id="constitution">
+  <div class="container">
+    <div class="constitution-card reveal">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem;">⚖ Constitutional Authority</div>
+      <p class="quote-text">
+        "Truly truly I say to you, according to Part 4 of the MUTPECC constitution, members shall elect a new council to lead them in the next academic year."
+      </p>
+      <p class="source">— MUTPECC Constitution · Part IV · Electoral Provisions</p>
+      <div style="width:60px;height:3px;background:var(--gold);margin:1.5rem auto 0;"></div>
+      <p style="color:#666;font-size:0.92rem;margin-top:1rem;line-height:1.7;">
+        This election is not just a formality — it is your constitutionally protected right and responsibility as a MUTPECC member. Show up. Speak up. Vote.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="container">
+    <div class="grid-2" style="gap:2rem;align-items:start;">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;color:white;line-height:1.2;margin-bottom:1rem;">
+          Beryl <span style="color:var(--gold);">Akinyi</span>
+        </div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;letter-spacing:0.2em;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-bottom:1.5rem;">
+          Candidate · Vice Chairperson · MUTPECC 2026
+        </div>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.95rem;line-height:1.8;max-width:380px;">
+          Together we transform. Your vote on March 19 is a vote for compassionate, student-centered leadership.
+        </p>
+        <div style="margin-top:1.5rem;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:0.6rem;">Contact</div>
+          <a href="tel:+254726488131" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.3rem;color:var(--gold);text-decoration:none;letter-spacing:0.05em;">
+            📞 +254 726 488131
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:1rem;">Campaign Hashtags</div>
+        <div>
+          <span class="hashtag-pill">#TogetherWeTransform</span>
+          <span class="hashtag-pill">#BerylForViceChair</span>
+          <span class="hashtag-pill">#MUTPECC2026</span>
+          <span class="hashtag-pill">#LeadershipWithCompassion</span>
+          <span class="hashtag-pill">#VoteBeryl</span>
+          <span class="hashtag-pill">#MUTPECCLeadership</span>
+        </div>
+
+        <div style="margin-top:2.5rem;">
+          <a href="#hero" class="cta-btn" style="margin-top:0;">↑ Back to Top</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:3rem;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;letter-spacing:0.12em;color:rgba(255,255,255,0.3);text-transform:uppercase;">
+        © 2026 Beryl Akinyi Campaign · MUTPECC Vice Chairperson
+      </p>
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;letter-spacing:0.12em;color:rgba(255,255,255,0.3);text-transform:uppercase;">
+        Murang'a University of Technology
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV show on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 120) nav.classList.add('visible');
+  else nav.classList.remove('visible');
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Countdown
+const target = new Date('2026-03-19T17:00:00+03:00');
+function updateCountdown() {
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-mins').textContent = '00';
+    document.getElementById('cd-secs').textContent = '00';
+    return;
+  }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('cd-days').textContent = pad(days);
+  document.getElementById('cd-hours').textContent = pad(hours);
+  document.getElementById('cd-mins').textContent = pad(mins);
+  document.getElementById('cd-secs').textContent = pad(secs);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Hero responsive
+function heroLayout() {
+  const heroGrid = document.querySelector('#hero .container');
+  if (window.innerWidth < 700) {
+    heroGrid.style.gridTemplateColumns = '1fr';
+  } else {
+    heroGrid.style.gridTemplateColumns = '1fr 1fr';
+  }
+}
+heroLayout();
+window.addEventListener('resize', heroLayout);
+</script>
+</body>
+</html>
